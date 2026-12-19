@@ -19,6 +19,10 @@ function Home() {
     const [inputValue, setInputValue] = useState("");
     const [rating, setRating] = useState(0);
     const [feedback, setFeedback] = useState("");
+
+    const [feedbackOpen, setFeedbackOpen] = useState(null);
+    const [responseRatings, setResponseRatings] = useState({});
+    const [responseComments, setResponseComments] = useState({});
     const [darkMode, setDarkMode] = useState(() => {
       return localStorage.getItem("darkMode") === "true";
     });
@@ -147,13 +151,6 @@ function Home() {
       localStorage.removeItem("chatMessages");
     };
 
-    if (selectedProduct) {
-        setMessages([
-        ...messages,
-        { type: "user", text: product },
-        { type: "bot", text: selectedProduct.response }
-        ]);
-    }
     useEffect(() => {
       localStorage.setItem("chatMessages", JSON.stringify(messages));
     }, [messages]);
@@ -163,12 +160,13 @@ function Home() {
       <aside className="sidebar">
         <h2>Shopping AI</h2>
 
-        <button
+        <Link
+          to="/"
           className="new-chat"
           onClick={handleNewSuggestion}
         >
           + New Suggestion
-        </button>
+        </Link>
 
         <h3>Previous Suggestions</h3>
 

@@ -1,0 +1,469 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: Arial, sans-serif;
+    background: #f5f1fc;
+    color: #292536;
+  }
+  
+  button,
+  input {
+    font-family: inherit;
+  }
+  
+  .app-container {
+    display: flex;
+    min-height: 100vh;
+  }
+  
+  .sidebar {
+    width: 260px;
+    background: #e9defb;
+    padding: 30px 20px;
+  }
+  
+  .sidebar h2 {
+    margin-bottom: 35px;
+  }
+  
+  .new-chat {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: #8054c7;
+    color: white;
+    cursor: pointer;
+    margin-bottom: 35px;
+  }
+  
+  .sidebar h3 {
+    font-size: 16px;
+  }
+  
+  .chat-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 35px;
+  }
+  
+  .chat-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  
+  .chat-header h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+  
+  .chat-content {
+    flex: 1;
+    max-width: 850px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  
+  .bot-message {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    line-height: 1.8;
+  }
+  
+  .product-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  
+  .product-button {
+    padding: 15px 25px;
+    border: 1px solid #c9b4e9;
+    background: white;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  
+  .product-button:hover {
+    background: #e9defb;
+  }
+  
+  .chat-input {
+    display: flex;
+    gap: 10px;
+    max-width: 850px;
+    width: 100%;
+    margin: 25px auto 0;
+  }
+  
+  .chat-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+  }
+  
+  .chat-input button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #8054c7;
+    color: white;
+    cursor: pointer;
+  }
+  
+  @media (max-width: 650px) {
+    .sidebar {
+      width: 130px;
+      padding: 15px 10px;
+    }
+  
+    .chat-container {
+      padding: 20px 10px;
+    }
+  
+    .chat-header h1 {
+      font-size: 20px;
+    }
+  
+    .chat-input {
+      flex-wrap: wrap;
+    }
+  }
+  
+  .user-message {
+    background: #8054c7;
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 15px 0;
+    margin-left: auto;
+    width: fit-content;
+    max-width: 75%;
+  }
+  
+  .bot-message {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 15px 0;
+    line-height: 1.8;
+    max-width: 75%;
+  }
+
+  .bot-message {
+    white-space: pre-line;
+  }
+  
+  .product-button {
+    margin: 5px;
+  }
+
+  .bot-message a {
+    color: #8054c7;
+    font-weight: bold;
+    text-decoration: none;
+  }
+  
+  .bot-message a:hover {
+    text-decoration: underline;
+  }
+
+  .history-list {
+    margin-top: 15px;
+  }
+  
+  .history-item {
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  
+  .history-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #8054c7;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .rating-section {
+    background: white;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 12px;
+  }
+  
+  .star-rating {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  
+  .star {
+    border: none;
+    background: transparent;
+    color: #ccc;
+    font-size: 30px;
+    cursor: pointer;
+  }
+  
+  .star.selected {
+    color: #f5b400;
+  }
+  
+  .rating-section textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    resize: vertical;
+  }
+
+  .message-feedback {
+    display: none;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  
+  .bot-message:hover .message-feedback {
+    display: flex;
+  }
+  
+  .message-feedback button,
+  .response-feedback button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 20px;
+  }
+  
+  .response-feedback {
+    margin-top: 12px;
+  }
+  
+  .response-feedback textarea {
+    display: block;
+    width: 100%;
+    min-height: 70px;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+  }
+
+  .dark-mode {
+    background: #191522;
+    color: white;
+    min-height: 100vh;
+  }
+  
+  .dark-mode .sidebar {
+    background: #241d32;
+  }
+  
+  .dark-mode .bot-message,
+  .dark-mode .rating-section,
+  .dark-mode .history-item {
+    background: #30283f;
+    color: white;
+  }
+  
+  .dark-mode .product-button {
+    background: #30283f;
+    color: white;
+    border-color: #66518a;
+  }
+  
+  .dark-mode .chat-input input,
+  .dark-mode textarea {
+    background: #30283f;
+    color: white;
+    border-color: #66518a;
+  }
+  
+  .dark-mode .chat-header button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #8054c7;
+    color: white;
+    cursor: pointer;
+  }
+
+  /* Tablet screens */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 200px;
+    padding: 20px 15px;
+  }
+
+  .chat-container {
+    padding: 25px 15px;
+  }
+
+  .chat-header h1 {
+    font-size: 24px;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 650px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .sidebar h2 {
+    margin-bottom: 15px;
+  }
+
+  .new-chat {
+    margin-bottom: 15px;
+  }
+
+  .chat-container {
+    width: 100%;
+    padding: 20px 12px;
+  }
+
+  .chat-header {
+    margin-bottom: 25px;
+  }
+
+  .chat-header h1 {
+    font-size: 21px;
+  }
+
+  .chat-content {
+    width: 100%;
+  }
+
+  .bot-message,
+  .user-message {
+    max-width: 95%;
+  }
+
+  .product-options {
+    gap: 8px;
+  }
+
+  .product-button {
+    padding: 12px 15px;
+  }
+
+  .chat-input {
+    flex-wrap: wrap;
+  }
+
+  .chat-input input {
+    flex-basis: 100%;
+  }
+
+  .chat-input button {
+    flex: 1;
+  }
+
+  .rating-section {
+    padding: 15px;
+  }
+}
+
+/* Tablet screens */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 200px;
+    padding: 20px 15px;
+  }
+
+  .chat-container {
+    padding: 25px 15px;
+  }
+
+  .chat-header h1 {
+    font-size: 24px;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 650px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .sidebar h2 {
+    margin-bottom: 15px;
+  }
+
+  .new-chat {
+    margin-bottom: 15px;
+  }
+
+  .chat-container {
+    width: 100%;
+    padding: 20px 12px;
+  }
+
+  .chat-header {
+    margin-bottom: 25px;
+  }
+
+  .chat-header h1 {
+    font-size: 21px;
+  }
+
+  .chat-content {
+    width: 100%;
+  }
+
+  .bot-message,
+  .user-message {
+    max-width: 95%;
+  }
+
+  .product-options {
+    gap: 8px;
+  }
+
+  .product-button {
+    padding: 12px 15px;
+  }
+
+  .chat-input {
+    flex-wrap: wrap;
+  }
+
+  .chat-input input {
+    flex-basis: 100%;
+  }
+
+  .chat-input button {
+    flex: 1;
+  }
+
+  .rating-section {
+    padding: 15px;
+  }
+}

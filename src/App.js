@@ -55,7 +55,7 @@ function Home() {
         setMessages([
           ...messages,
           { type: "user", text: product },
-          { type: "bot", text: "Please select your budget:" }
+          { type: "bot", text: `Please select your budget (${budgetText})` }
         ]);
       }
     };
@@ -165,7 +165,7 @@ function Home() {
           className="new-chat"
           onClick={handleNewSuggestion}
         >
-          + New Suggestion
+          Want new suggestion?
         </Link>
 
         <h3>Previous Suggestions</h3>
